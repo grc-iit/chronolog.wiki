@@ -3,7 +3,7 @@ ChronoLog is a scalable, high-performance distributed shared log store designed 
 
 ![](Images/ChronoLogDesign.png)
 
-## Core Features:
+## Core Features
 - **Multi-Tiered Storage:** Leverages multiple storage tiers (e.g., persistent memory, flash storage) to scale log capacity and optimize performance.
 - **High Concurrency:** Supports multiple writers and multiple readers (MWMR) for efficient concurrent access to the log.
 - **Partial Data Retrieval:** Enables efficient range queries for partial log processing, enhancing data exploration capabilities.
