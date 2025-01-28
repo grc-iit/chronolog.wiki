@@ -77,8 +77,79 @@ If you see a process with the name “chrono,” congratulations! ChronoLog is s
 
 ---
 
+#### Running the Interactive Client Admin
+Now that you’ve got ChronoLog installed and deployed, it’s time to explore its capabilities with the **Interactive Client Admin**. This tool lets you manage and operate on ChronoLog deployments in real time, and it’s perfect for getting hands-on experience.
+
+##### Step 8: Launch the Interactive Client Admin
+Let’s fire up the interactive client! Open your terminal, navigate to the directory where ChronoLog is installed, and run:
+```bash
+client_admin -i
+```
+This will launch the interactive interface, where you can manage **Chronicles**, **Stories**, and **Events** directly.
+
+---
+
+##### Step 9: Create Your First Chronicle
+Chronicles are the core of ChronoLog’s architecture. To create a Chronicle, simply type:
+```bash
+-c my_chronicle
+```
+This creates a new Chronicle named `my_chronicle`. Feel free to replace `my_chronicle` with a name of your choice.
+
+---
+
+##### Step 10: Acquire a Story in Your Chronicle
+Stories are individual data streams within a Chronicle. To acquire a Story, type:
+```bash
+-a -s my_chronicle my_story
+```
+This creates a Story named `my_story` in the Chronicle `my_chronicle`. Now you’re ready to start logging events!
+
+---
+
+##### Step 11: Write an Event
+Events are the data payloads stored in a Story. To write an event, type:
+```bash
+-w "This is my first event in ChronoLog!"
+```
+Replace the text inside the quotation marks with your own message. Each event you write is logged in real time.
+
+---
+
+##### Step 12: Release the Story
+Once you’ve finished working with a Story, release it using:
+```bash
+-q -s my_chronicle my_story
+```
+This frees up resources while keeping the data intact.
+
+---
+
+##### Step 13: Destroy a Story or Chronicle (Optional)
+If you no longer need a Story or Chronicle, you can delete them:
+- To destroy a Story:
+  ```bash
+  -d -s my_chronicle my_story
+  ```
+- To destroy a Chronicle:
+  ```bash
+  -d -c my_chronicle
+  ```
+**Warning:** This action is irreversible, so make sure you no longer need the data before proceeding!
+
+---
+
+##### Step 14: Disconnect from the Server
+When you’re done exploring, safely disconnect from the server by typing:
+```bash
+-disconnect
+```
+
+---
+
 #### What’s Next?
-Now that you’ve set up ChronoLog, you’re all set to explore its powerful features. Keep an eye out for our next tutorial, where we’ll guide you through running your first ChronoLog application and uncovering the magic it can bring to your data workflows.
+Now that you’ve set up ChronoLog, you’re all set to explore its powerful features. 
+Keep an eye out for our next tutorial, where we’ll guide you through running your first ChronoLog application and uncovering the magic it can bring to your data workflows.
 
 Welcome to the ChronoLog community — we can’t wait to see what you’ll build!
 
