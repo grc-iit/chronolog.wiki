@@ -1,5 +1,3 @@
-### Tutorial 1: First Steps with ChronoLog
-
 Welcome to ChronoLog! We’re so excited to have you here. ChronoLog is a powerful open-source project, proudly funded by the NSF, that aims to make managing and processing log data simple, scalable, and high-performance. Whether you’re working with edge computing or high-performance computing (HPC) systems, ChronoLog has got your back. Let’s dive in and get you up and running in no time!
 
 #### What is ChronoLog?
