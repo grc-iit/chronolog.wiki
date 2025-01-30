@@ -1,5 +1,3 @@
-# ChronoLog Tutorial 2: Running a Performance Test
-
 ## Introduction
 
 Welcome to the second tutorial for ChronoLog! In this tutorial, we will run a performance test on the system using the **Scripted Client Admin** tool. By the end of this guide, you'll be able to execute a scripted test and analyze the system's performance metrics.
