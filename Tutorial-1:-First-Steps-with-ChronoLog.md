@@ -72,9 +72,9 @@ ChronoLog is now deployed and ready for action.
 ##### Step 7: Check the Installation
 Let’s make sure everything is running smoothly. Use this command to verify:
 ```bash
-pgrep -la chrono
+pgrep -laf "chronovisor_server|chrono_grapher|chrono_keeper|chrono_player"
 ```
-If you see a process with the name “chrono,” congratulations! ChronoLog is successfully installed and deployed on your system. You’re ready to start exploring its capabilities.
+If you see 4 processes like the ones listed on the command, congratulations! ChronoLog is successfully installed and deployed on your system. You’re ready to start exploring its capabilities.
 
 ---
 
