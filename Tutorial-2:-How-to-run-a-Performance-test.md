@@ -13,7 +13,7 @@ Before starting, ensure that you have completed **Tutorial 1**, where we set up 
 To check if ChronoLog is running, execute the following command:
 
 ```bash
-pgrep -la chrono
+pgrep -laf "chronovisor_server|chrono_grapher|chrono_keeper|chrono_player"
 ```
 
 If this command does not return any output, it means ChronoLog is not running. In that case, follow the instructions in **Tutorial 1** to set up and start the system.
@@ -43,12 +43,12 @@ client_admin -d -c my_chronicle
 Execute the following command to start the performance test:
 
 ```bash
-./client_admin -f scripted.sh -c /home/eneko/chronolog/Debug/conf/default_conf.json --perf
+./client_admin -f scripted.sh -c /home/$USER/chronolog/Debug/conf/default_conf.json --perf
 ```
 
 ### Breakdown of the Command:
 - `-f scripted.sh`: Specifies the script file containing test commands.
-- `-c /home/eneko/chronolog/Debug/conf/default_conf.json`: Points to the system’s configuration file.
+- `-c /home/$USER/chronolog/Debug/conf/default_conf.json`: Points to the system’s configuration file.
 - `--perf`: Enables performance testing mode.
 
 ---
@@ -61,14 +61,14 @@ Once you run the test, the log will display several sections, including system s
 After executing the command, you will see the system’s operational status:
 
 ```bash
-Config file specified: /home/eneko/chronolog/Debug/conf/default_conf.json
+Config file specified: /home/$USER/chronolog/Debug/conf/default_conf.json
 Interactive mode: off
 Chronicle count: 1
 Story count: 1
 Event input file specified: scripted.sh
 Barrier: false
 Shared story: false
-[ConfigurationManager] Loading configuration from file: /home/eneko/chronolog/Debug/conf/default_conf.json
+[ConfigurationManager] Loading configuration from file: /home/$USER/chronolog/Debug/conf/default_conf.json
 ```
 
 ### 2. Configuration Details
