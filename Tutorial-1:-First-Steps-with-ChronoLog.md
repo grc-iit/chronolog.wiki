@@ -27,6 +27,7 @@ This will download the project to your local machine. Now you’ve got all the c
 Spack is an awesome tool for managing software builds. To get Spack, run:
 ```bash
 git clone --branch v0.21.2 https://github.com/spack/spack.git
+source /path-to-where-spack-was-cloned/spack/share/spack/setup-env.sh
 ```
 Once it’s installed, you’re one step closer to launching ChronoLog.
 
