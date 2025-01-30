@@ -79,12 +79,13 @@ If you see 4 processes like the ones listed on the command, congratulations! Chr
 ---
 
 #### Running the Interactive Client Admin
-Now that you’ve got ChronoLog installed and deployed, it’s time to explore its capabilities with the **Interactive Client Admin**. This tool lets you manage and operate on ChronoLog deployments in real time, and it’s perfect for getting hands-on experience.
+Now that you’ve got ChronoLog installed and deployed, it’s time to explore its capabilities with the **Interactive Client Admin**. 
+This tool lets you interact with the ChronoLog system in real time, and it’s perfect for getting hands-on experience.
 
 ##### Step 8: Launch the Interactive Client Admin
-Let’s fire up the interactive client! Open your terminal, navigate to the directory where ChronoLog is installed, and run:
+Let’s fire up the interactive client! Open your terminal, navigate to the /bin directory on the location where ChronoLog is installed, and run:
 ```bash
-client_admin -i
+client_admin -i ../conf/visor_conf.json
 ```
 This will launch the interactive interface, where you can manage **Chronicles**, **Stories**, and **Events** directly.
 
@@ -100,7 +101,7 @@ This creates a new Chronicle named `my_chronicle`. Feel free to replace `my_chro
 ---
 
 ##### Step 10: Acquire a Story in Your Chronicle
-Stories are individual data streams within a Chronicle. To acquire a Story, type:
+Stories are individual data streams within a Chronicle. Story needs to be acquired before being accessed. To acquire a Story, type:
 ```bash
 -a -s my_chronicle my_story
 ```
@@ -118,7 +119,7 @@ Replace the text inside the quotation marks with your own message. Each event yo
 ---
 
 ##### Step 12: Release the Story
-Once you’ve finished working with a Story, release it using:
+Once you’ve finished working with a Story, release it. Story needs to be released for peaceful and safety close. To do so:
 ```bash
 -q -s my_chronicle my_story
 ```
@@ -127,7 +128,7 @@ This frees up resources while keeping the data intact.
 ---
 
 ##### Step 13: Destroy a Story or Chronicle (Optional)
-If you no longer need a Story or Chronicle, you can delete them:
+If you no longer need a Story or Chronicle, you can delete them. You can remove them by detroying them:
 - To destroy a Story:
   ```bash
   -d -s my_chronicle my_story
