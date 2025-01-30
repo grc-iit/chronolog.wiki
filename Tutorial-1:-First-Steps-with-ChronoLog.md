@@ -14,8 +14,27 @@ From edge devices to massive HPC systems, ChronoLog ensures you have a reliable 
 
 We’ve made sure to keep the setup as straightforward as possible. Just follow these steps, and you’ll be ready to roll!
 
+---
+
+##### Step 0: Prerequisites
+
+Before you begin, make sure you have the following installed on your system:
+
+- Git – Required for cloning the ChronoLog repository. Install it with:
+
+```bash
+sudo apt install git  # Debian/Ubuntu  
+```
+- g++ – The GNU C++ compiler is needed to build ChronoLog. Install it with:
+```bash
+sudo apt install g++  # Debian/Ubuntu  
+```
+Once these are installed, you're ready to move on to setting up ChronoLog!
+
+---
+
 ##### Step 1: Clone the Repository
-First, let’s grab the ChronoLog repository. Open your terminal and run:
+First, let’s grab the ChronoLog repository. Open your terminal on the desired folder and run:
 ```bash
 git clone https://github.com/grc-iit/ChronoLog.git
 ```
