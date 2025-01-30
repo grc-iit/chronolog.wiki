@@ -26,14 +26,16 @@ We will use **Scripted Client Admin** to run a performance test. To do this, cre
 
 Example:
 ```
-# Create a Chronicle and a Story, write events, and clean up
-client_admin -c my_chronicle
-client_admin -a -s my_chronicle my_story
-client_admin -w "Event 1"
-client_admin -w "Event 2"
-client_admin -q -s my_chronicle my_story
-client_admin -d -s my_chronicle my_story
-client_admin -d -c my_chronicle
+event 1
+event 2
+event 3
+event 4
+event 5
+event 6
+event 7
+event 8
+event 9
+event 10
 ```
 
 ---
