@@ -106,6 +106,27 @@ You should see an active process for each ChronoLog component:
 
 If all four processes appear, your ChronoLog deployment is successfully running! 🚀
 
+## Running a ChronoLog Client + Performance Test
+With the ChronoLog environment set up and all components deployed, it’s time to test the system by running a client and analyzing its performance.
+
+### Step 1: Execute the ChronoLog Client
+Run the following command to start the **client admin** with multiple MPI processes:
+
+```bash
+LD_LIBRARY_PATH=~/chronolog_install/Release/lib \
+/home/grc-iit/chronolog_repo/.spack-env/view/bin/mpiexec -n 4 \
+~/chronolog_install/Release/bin/client_admin \
+--config ~/chronolog_install/Release/conf/default_conf.json \
+-h 2 -t 2 -a 100 -s 100 -b 100 -n 100 -p
+```
+
+This command:
+- Launches the **ChronoLog client**.
+- Uses **4 MPI processes** for parallel execution (`-n 4`).
+- Runs a **performance test** with specific parameters (`-h 2 -t 2 -a 100 -s 100 -b 100 -n 100 -p`).
+
+Once executed, the client will create **Chronicles**, **Stories**, and **Events**, simulating real workloads to evaluate system performance.
+
 ## Stopping the ChronoLog Container
 Once you’re done using ChronoLog, **exit the container**:
 
