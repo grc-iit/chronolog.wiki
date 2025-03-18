@@ -1,5 +1,3 @@
-# **Deploying ChronoLog in a Multi-Node Setup with Docker Compose**
-
 Welcome! This tutorial will guide you through setting up **ChronoLog** in a multi-node environment using **Docker Compose**. By the end, you'll have a fully operational **distributed ChronoLog system**, where multiple containers work together to simulate a real deployment.
 
 ## **Overview**
