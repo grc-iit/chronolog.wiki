@@ -47,7 +47,7 @@ wget https://raw.githubusercontent.com/grc-iit/ChronoLog/refs/heads/develop/CI/d
 ```
 Verify the file exists:
 ```bash
-ls | grep docker-compose.yml
+ls | grep distributed.docker-compose.yaml
 ```
 
 ### **Step 3: Check System Requirements**
@@ -71,7 +71,7 @@ ls | grep docker-compose.yml
 
 ### **Step 2: Start ChronoLog Using Docker Compose**
 ```bash
-docker compose up -d
+docker compose -f distributed.docker-compose.yaml up -d
 ```
 This:
 - **Launches multiple ChronoLog containers** (`c1`, `c2`, `c3`, etc.).
@@ -115,51 +115,12 @@ docker compose logs -f  # Logs for all containers
 ### **Stopping the Multi-Node Setup**
 To stop all containers:
 ```bash
-docker compose down
+docker compose -f distributed.docker-compose.yaml down
 ```
 To remove volumes as well:
 ```bash
-docker compose down -v
+docker compose -f distributed.docker-compose.yaml down -v
 ```
-
----
-
-## **Customizing ChronoLog Setups**
-The default setup launches:
-- **1x ChronoVisor** (must remain one)
-- **1x ChronoKeeper**
-- **1x ChronoGrapher**
-- **1x ChronoPlayer**
-
-### **Scaling Specific Components**
-To increase the number of Keepers, Graphers, or Players, use:
-```bash
-docker compose up -d --scale c2=3 --scale c3=3 --scale c4=3
-```
-Explanation:
-- `--scale c2=3` → Launches **3 ChronoKeepers**.
-- `--scale c3=3` → Launches **3 ChronoGraphers**.
-- `--scale c4=3` → Launches **3 ChronoPlayers**.
-- **ChronoVisor (`c1`) remains a single instance**.
-
-Verify scaling:
-```bash
-docker ps
-```
-
-**Note:** Scaling this way is temporary. To make permanent changes, modify `docker-compose.yml`.
-
-### **Stopping Custom Setups**
-To stop all containers:
-```bash
-docker compose down
-```
-To reset everything:
-```bash
-docker compose down -v
-```
-
----
 
 ## **What’s Next?**
 Now that ChronoLog is running in a multi-node setup, you can:
