@@ -23,6 +23,8 @@ Follow these links to install them if you haven’t already:
 Run the following commands to confirm Docker and Docker Compose are installed:
 ```bash
 docker --version  # Should return a version number
+```
+```bash
 docker compose version  # Should return a version number
 ```
 If either command fails, follow the installation guides above before proceeding.
