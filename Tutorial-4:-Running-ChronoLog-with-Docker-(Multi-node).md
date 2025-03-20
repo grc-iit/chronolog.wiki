@@ -85,7 +85,7 @@ docker ps
 ```
 You should see `chronolog-c1`, `chronolog-c2`, `chronolog-c3`, and `chronolog-c4`.
 
-### **Step 3: Access the Primary Node (`c1`)**
+### **Step 3: Access Node (`c1`)**
 ```bash
 docker exec -it chronolog-c1 bash
 ```
