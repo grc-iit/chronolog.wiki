@@ -88,24 +88,6 @@ docker ps
 ```
 You should see `chronolog-c1`, `chronolog-c2`, `chronolog-c3`, and `chronolog-c4`.
 
-
-
-
-
----
----
----
-
-
-
-
-
-
-
-
-
-## **Launching ChronoLog Multi-Node Setup**
-
 ### **Step 3: Prepare Hosts Files**
 ChronoLog does not automatically deploy upon starting the containers. You must manually configure the hosts files before deployment.
 
@@ -143,6 +125,8 @@ echo "chronolog-c1" > hosts_client
 Run the deployment script to distribute ChronoLog across the containers:
 ```bash
 cd ~/chronolog_repo/deploy/
+```
+```bash
 ./single_user_deploy.sh -d --work-dir ~/chronolog_install/Release/
 ```
 This script will:
