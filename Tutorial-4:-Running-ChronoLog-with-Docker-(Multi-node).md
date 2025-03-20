@@ -122,6 +122,44 @@ To remove volumes as well:
 docker compose -f distributed.docker-compose.yaml down -v
 ```
 
+---
+
+## **Customizing ChronoLog Setups**
+The default setup launches:
+- **1x ChronoVisor** (must remain one)
+- **1x ChronoKeeper**
+- **1x ChronoGrapher**
+- **1x ChronoPlayer**
+
+### **Scaling Specific Components**
+To increase the number of Keepers, Graphers, or Players, use:
+```bash
+docker compose -f distributed.docker-compose.yaml up -d --scale c2=3 --scale c3=3 --scale c4=3
+```
+Explanation:
+- `--scale c2=3` → Launches **3 ChronoKeepers**.
+- `--scale c3=3` → Launches **3 ChronoGraphers**.
+- `--scale c4=3` → Launches **3 ChronoPlayers**.
+- **ChronoVisor (`c1`) remains a single instance**.
+
+Verify scaling:
+```bash
+docker ps
+```
+
+**Note:** Scaling this way is temporary. To make permanent changes, modify `docker-compose.yml`.
+
+### **Stopping Custom Setups**
+To stop all containers:
+```bash
+docker compose -f distributed.docker-compose.yaml down
+```
+To reset everything:
+```bash
+docker compose -f distributed.docker-compose.yaml down -v
+```
+
+---
 ## **What’s Next?**
 Now that ChronoLog is running in a multi-node setup, you can:
 - **Deploy workloads inside the containers**.
