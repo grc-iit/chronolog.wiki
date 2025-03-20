@@ -86,7 +86,28 @@ docker ps
 ```
 You should see `chronolog-c1`, `chronolog-c2`, `chronolog-c3`, and `chronolog-c4`.
 
-### **Step 3: Access Node (`c1`)**
+
+
+
+
+---
+---
+---
+
+
+
+
+
+
+
+
+
+## **Launching ChronoLog Multi-Node Setup**
+
+### **Step 3: Prepare Hosts Files**
+ChronoLog does not automatically deploy upon starting the containers. You must manually configure the hosts files before deployment.
+
+Inside **chronolog-c1**, create the required host configuration files:
 ```bash
 docker exec -it chronolog-c1 bash
 ```
@@ -95,8 +116,39 @@ If successful, you’ll see:
 grc-iit@c1:~$
 ```
 
-### **Step 4: Verify ChronoLog Components Are Running**
-Inside `c1`, run:
+Inside the Docker container, navigate to the ChronoLog configuration directory:
+```bash
+cd ~/chronolog_install/Release/conf/
+```
+Prepare the required hosts files:
+```bash
+echo "chronolog-c1" > hosts_visor
+```
+```bash
+echo "chronolog-c2" > hosts_keeper
+```
+```bash
+echo "chronolog-c3" > hosts_grapher
+```
+```bash
+echo "chronolog-c4" > hosts_player
+```
+```bash
+echo "chronolog-c1" > hosts_client
+```
+
+### **Step 4: Deploy ChronoLog**
+Run the deployment script to distribute ChronoLog across the containers:
+```bash
+cd ~/chronolog_repo/deploy/
+./single_user_deploy.sh -d --work-dir ~/chronolog_install/Release/
+```
+This script will:
+- Start ChronoVisor, ChronoKeepers, ChronoGrapher, and ChronoPlayers.
+- Configure inter-container communication.
+- Ensure each node operates within the distributed ChronoLog system.
+
+Verify the deployment:
 ```bash
 pgrep -la chrono
 ```
@@ -106,7 +158,21 @@ Expected output:
 - **ChronoGrapher** (query and indexing service)
 - **ChronoPlayer** (stream processor)
 
-### **Step 5: View Container Logs (Optional)**
+### **Step 5: Run a Client Performance Test**
+To verify the deployment, launch a client performance test from the **deploy** directory:
+```bash
+cd ~/chronolog_install/Release/deploy/
+LD_LIBRARY_PATH=~/chronolog_install/Release/lib ../.spack-env/view/bin/mpiexec -n 4 -f ~/chronolog_install/Release/conf/hosts_client \
+  ~/chronolog_install/Release/bin/client_admin --config ~/chronolog_install/Release/conf/default_conf.json \
+  -a 4096 -b 4096 -s 4096 -n 4096 -t 1 -h 1 -p -r
+```
+This will:
+- Execute a **client_admin** performance test across four client processes.
+- Use the predefined host configuration.
+- Validate correct system functionality.
+
+### **Step 6: View Logs (Optional)**
+Check logs of specific nodes:
 ```bash
 docker logs chronolog-c1  # View logs of c1
 docker logs -f chronolog-c1  # Live logs
@@ -114,6 +180,9 @@ docker compose logs -f  # Logs for all containers
 ```
 
 ### **Stopping the Multi-Node Setup**
+
+NOTE, DEPLOYMENT NEEDS TO BE STOPPED. 
+
 To stop all containers:
 ```bash
 docker compose -f distributed.docker-compose.yaml down
@@ -123,42 +192,7 @@ To remove volumes as well:
 docker compose -f distributed.docker-compose.yaml down -v
 ```
 
----
 
-## **Customizing ChronoLog Setups**
-The default setup launches:
-- **1x ChronoVisor** (must remain one)
-- **1x ChronoKeeper**
-- **1x ChronoGrapher**
-- **1x ChronoPlayer**
-
-### **Scaling Specific Components**
-To increase the number of Keepers, Graphers, or Players, use:
-```bash
-docker compose -f distributed.docker-compose.yaml up -d --scale c2=3 --scale c3=3 --scale c4=3
-```
-Explanation:
-- `--scale c2=3` → Launches **3 ChronoKeepers**.
-- `--scale c3=3` → Launches **3 ChronoGraphers**.
-- `--scale c4=3` → Launches **3 ChronoPlayers**.
-- **ChronoVisor (`c1`) remains a single instance**.
-
-Verify scaling:
-```bash
-docker ps
-```
-
-**Note:** Scaling this way is temporary. To make permanent changes, modify `docker-compose.yml`.
-
-### **Stopping Custom Setups**
-To stop all containers:
-```bash
-docker compose -f distributed.docker-compose.yaml down
-```
-To reset everything:
-```bash
-docker compose -f distributed.docker-compose.yaml down -v
-```
 
 ---
 ## **What’s Next?**
