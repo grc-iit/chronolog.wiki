@@ -55,7 +55,8 @@ Ensure your system meets the following:
 ✅ **At least 4GB RAM** (8GB+ recommended)  
 ✅ **At least 4 CPU cores**  
 ✅ **Sufficient disk space**  
-✅ **No conflicting ports in use** (check using: `netstat -tulnp | grep LISTEN`)
+✅ **No conflicting ports in use** default ports for chronolog: 2222, 2225, 3333, 4444, 5555, 5557, 6666, 7777, 8888
+(check using: `netstat -tulnp | grep LISTEN`)
 
 ---
 
