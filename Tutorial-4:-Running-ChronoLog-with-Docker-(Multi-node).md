@@ -9,8 +9,6 @@ Welcome! This tutorial will guide you through setting up **ChronoLog** in a mult
 If you're new to ChronoLog or want a **simpler setup**, check out our **Single-Node Tutorial**:  
 📌 **[Running ChronoLog with Docker (Single-Node)](link-to-single-node-tutorial)**
 
----
-
 ## **Prerequisites: Docker & Docker Compose**
 ChronoLog runs inside **Docker containers** to ensure a stable, portable, and dependency-free environment. **Docker Compose** orchestrates multiple containers, making multi-node setups easy to manage.
 
@@ -28,8 +26,6 @@ docker --version  # Should return a version number
 docker compose version  # Should return a version number
 ```
 If either command fails, follow the installation guides above before proceeding.
-
----
 
 ## **Setting Up the ChronoLog Multi-Node Environment**
 ### **Step 1: Download the ChronoLog Docker Image**
@@ -59,8 +55,6 @@ Ensure your system meets the following:
 ✅ **Sufficient disk space**  
 ✅ **No conflicting ports in use.** (Default ports for chronolog: 2222, 2225, 3333, 4444, 5555, 5557, 6666, 7777, 8888)
 (check using: `netstat -tulnp | grep LISTEN`)
-
----
 
 ## **Launching ChronoLog Multi-Node Setup**
 ### **Step 1: Navigate to the Docker Compose Directory**
@@ -134,15 +128,15 @@ This script will:
 - Configure inter-container communication.
 - Ensure each node operates within the distributed ChronoLog system.
 
-Verify the deployment:
+(optional) Verify the deployment by running the following command on each of the containers: 
 ```bash
 pgrep -la chrono
 ```
 Expected output:
-- **ChronoVisor** (log controller)
-- **ChronoKeepers** (log storage managers)
-- **ChronoGrapher** (query and indexing service)
-- **ChronoPlayer** (stream processor)
+- **ChronoVisor** (log controller) (chronolog-c1)
+- **ChronoKeepers** (log storage managers)(chronolog-c2)
+- **ChronoGrapher** (query and indexing service)(chronolog-c3)
+- **ChronoPlayer** (stream processor)(chronolog-c4)
 
 ### **Step 5: Run a Client Performance Test**
 To verify the deployment, launch a client performance test from the **deploy** directory:
@@ -158,16 +152,19 @@ This will:
 - Validate correct system functionality.
 
 ### **Step 6: View Logs (Optional)**
-Check logs of specific nodes:
+Check logs of specific nodes (this must be run from host machine)
 ```bash
 docker logs chronolog-c1  # View logs of c1
 docker logs -f chronolog-c1  # Live logs
 docker compose logs -f  # Logs for all containers
 ```
 
-### **Stopping the Multi-Node Setup**
+## **Stopping the Multi-Node Setup**
 
-NOTE, DEPLOYMENT NEEDS TO BE STOPPED. 
+In order to stop we should exit any of the containers we are in with: 
+```bash
+exit
+```
 
 To stop all containers:
 ```bash
@@ -179,8 +176,6 @@ docker compose -f distributed.docker-compose.yaml down -v
 ```
 
 
-
----
 ## **What’s Next?**
 Now that ChronoLog is running in a multi-node setup, you can:
 - **Deploy workloads inside the containers**.
