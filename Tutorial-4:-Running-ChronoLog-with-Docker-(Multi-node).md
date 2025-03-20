@@ -62,11 +62,11 @@ Ensure your system meets the following:
 ## **Launching ChronoLog Multi-Node Setup**
 ### **Step 1: Navigate to the Docker Compose Directory**
 ```bash
-cd /path/to/docker-compose.yml
+cd /path/to/distributed.docker-compose.yaml
 ```
 Verify the file is present:
 ```bash
-ls | grep docker-compose.yml
+ls | grep distributed.docker-compose.yaml
 ```
 
 ### **Step 2: Start ChronoLog Using Docker Compose**
