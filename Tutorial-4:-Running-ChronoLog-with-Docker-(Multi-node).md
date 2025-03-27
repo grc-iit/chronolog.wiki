@@ -1,13 +1,16 @@
-Welcome! This simplified tutorial will guide you through quickly setting up **ChronoLog** in a multi-node environment using our automated deployment script. By the end, you'll have a fully operational **distributed ChronoLog system**, with minimal setup steps required.
+## Welcome!
+This simplified tutorial will guide you through quickly setting up **ChronoLog** in a multi-node environment using our automated deployment script. By the end, you'll have a fully operational **distributed ChronoLog system**, with minimal setup steps required.
 
 ## **Overview**
 ### **What You’ll Learn**
 ✅ Quickly deploy ChronoLog using our automated script.
+
 ✅ Customize your ChronoLog deployment with flexible configuration options.
+
 ✅ Easily interact with and verify your ChronoLog setup.
 
 For a **simpler single-node setup**, see our guide:
-📌 **[Running ChronoLog with Docker (Single-Node)](link-to-single-node-tutorial)**
+📌 **[Running ChronoLog with Docker (Single-Node)](https://github.com/grc-iit/ChronoLog/wiki/Tutorial-3:-Running-ChronoLog-with-Docker-(single-node))**
 
 ## **Prerequisites: Docker & Docker Compose**
 ChronoLog runs inside **Docker containers**, orchestrated by **Docker Compose**, for easy multi-node management.
@@ -47,15 +50,16 @@ chmod +x dynamic_deploy.sh
 
 - **Customized deployment:**
 Use flags for a custom setup:
-- `-n` total number of components (visor + sum of the rest)
-- `-k` number of keepers
-- `-g` number of graphers
-- `-p` number of players
+- `-n` total number of components (ChronoVisor + sum of the rest)
+- `-k` number of ChronoKeepers
+- `-g` number of ChronoGraphers
+- `-p` number of ChronoPlayers
 
 Example:
 ```bash
 ./dynamic_deploy.sh -n 7 -k 2 -g 2 -p 2
 ```
+This examples will deploy a docker instance for the ChronoVisor, 2 instances for ChronoKeepers, 2 for ChronoGraphers and 2 for ChronoPlayers. 
 
 Check your deployment:
 ```bash
@@ -88,9 +92,12 @@ docker compose -f dynamic-compose.yaml down -v
 
 ## **What’s Next?**
 With ChronoLog running, you can:
-- **Deploy workloads within containers**.
-- **Integrate ChronoLog into your infrastructure**.
-- **Customize setups** based on your needs.
+
+✅ **Deploy workloads within containers**.
+
+✅ **Integrate ChronoLog into your infrastructure**.
+
+✅ **Customize setups** based on your needs.
 
 Stay tuned for further advanced tutorials! 🚀
 
