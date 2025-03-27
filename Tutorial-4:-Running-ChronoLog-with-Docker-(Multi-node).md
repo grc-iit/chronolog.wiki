@@ -19,6 +19,8 @@ ChronoLog runs inside **Docker containers**, orchestrated by **Docker Compose**,
 ### **2. Verify Installation**
 ```bash
 docker --version
+```
+```bash
 docker compose version
 ```
 
