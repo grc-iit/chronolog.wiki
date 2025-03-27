@@ -34,6 +34,8 @@ docker pull gnosisrc/chronolog:latest
 Retrieve the dynamic deployment script and make it executable:
 ```bash
 wget https://raw.githubusercontent.com/grc-iit/ChronoLog/refs/heads/develop/CI/docker/dynamic_deploy.sh
+```
+```bash
 chmod +x dynamic_deploy.sh
 ```
 
