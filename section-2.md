@@ -1,4 +1,4 @@
-# ChronoLog: Local Deployment Tutorial
+# ChronoLog: Local Distributed Deployment Tutorial
 
 In this tutorial, you'll set up a complete ChronoLog system on your local machine. Although ChronoLog is designed as a distributed system, we’ll use Docker and Docker Compose to simulate a multi-node environment from a single machine.
 
