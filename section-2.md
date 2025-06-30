@@ -173,15 +173,3 @@ Initiating health checks...
 ```
 
 If any check fails, review your container status and re-run the deployment script if needed.
-
----
-
-## 9. What’s Next?
-
-With your ChronoLog system running, you’re ready to:
-
-* Write clients that ingest telemetry data.
-* Visualize event flow and playback.
-* Explore system internals and experiment with alternative topologies.
-
-Refer to the next section of the workshop to begin data ingestion and interaction with the ChronoLog API.
