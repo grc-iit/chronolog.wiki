@@ -138,8 +138,15 @@ You should see output similar to this:
 
 ```
 CONTAINER ID   IMAGE                       COMMAND                   CREATED          STATUS          PORTS     NAMES
-9411c39fa424   gnosisrc/chronolog:latest   "bash -c '...'"           20 seconds ago   Up 18 seconds   ...       chronolog-c1
-... (7 more containers)
+992c94f743d4   gnosisrc/chronolog:latest   "bash -c '\n  sleep 5…"   19 seconds ago   Up 16 seconds             chronolog-c8
+de22f2156205   gnosisrc/chronolog:latest   "bash -c 'sudo servi…"    20 seconds ago   Up 17 seconds             chronolog-c3
+50a40a8a1573   gnosisrc/chronolog:latest   "bash -c 'sudo servi…"    20 seconds ago   Up 17 seconds             chronolog-c2
+e3422d32c76a   gnosisrc/chronolog:latest   "bash -c 'sudo servi…"    20 seconds ago   Up 17 seconds             chronolog-c7
+8a6d6c6f7119   gnosisrc/chronolog:latest   "bash -c 'sudo servi…"    20 seconds ago   Up 17 seconds             chronolog-c4
+72bc061c9433   gnosisrc/chronolog:latest   "bash -c 'sudo servi…"    20 seconds ago   Up 17 seconds             chronolog-c6
+4964a2e35a3f   gnosisrc/chronolog:latest   "bash -c 'sudo servi…"    20 seconds ago   Up 17 seconds             chronolog-c5
+9411c39fa424   gnosisrc/chronolog:latest   "bash -c 'sudo servi…"    20 seconds ago   Up 18 seconds             chronolog-c1
+
 ```
 
 If you see all 8 containers listed with a status like `Up XX seconds`, the deployment was successful.
